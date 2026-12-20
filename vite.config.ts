@@ -2,20 +2,11 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import { defineConfig } from 'vite'
-
-
-export default defineConfig({
-  base: '/portfolio-teste/',
-  plugins: [react()],
-})
-
-
-
-
+import { defineConfig } from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: '/portfolio-teste/',
     plugins: [
       react(),
       tailwindcss(),
