@@ -10,9 +10,19 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+            {
+        name: 'prefix-src-assets',
+        enforce: 'pre',
+        apply: 'build',
+        transform(code: string, id: string) {
+          if (id.includes('node_modules')) return null;
+          if (!/\.(tsx?|jsx?|css)$/.test(id)) return null;
+          return code.replace(
+            /(["'`(])\/src\/assets\//g,
+            '$1/portfolio-teste/src/assets/',
+          );
+        },
+      },
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
